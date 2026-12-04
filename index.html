@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151916" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="책나무 답장">
+<meta name="application-name" content="책나무 답장">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  .branch-notice {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--primary-light); border: 1px solid var(--primary);
+    border-radius: 12px; padding: 11px 13px; margin-bottom: 10px;
+    font-size: 14px; line-height: 1.45; color: var(--primary); font-weight: 600;
+  }
+  .branch-notice b { font-weight: 800; }
+  .helper-card {
+    border: 1px solid var(--border); background: var(--surface);
+    border-radius: 14px; padding: 13px; margin-bottom: 12px;
+  }
+  .helper-note {
+    margin: 0 0 10px; font-size: 13px; line-height: 1.6;
+    color: var(--text-sub); word-break: keep-all;
+  }
+  .helper-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .helper-pill {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px;
+    background: var(--bg); color: var(--text); font-size: 13px; font-weight: 700;
+  }
+  .helper-pill b { font-weight: 800; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .helper-pill.black { border-left: 4px solid #27272A; }
+  .helper-pill.purple { border-left: 4px solid #7C3AED; }
+  .helper-pill.green { border-left: 4px solid #16A34A; }
+</style>
+
+<title>책나무 학부모 답장 · 차량시간표</title>
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-sub: #F3EFE6;
+    --border: #E5DFD3;
+    --text: #1F2922;
+    --text-sub: #5E6A61;
+    --primary: #2D5A3D;
+    --primary-light: #EAF2EC;
+    --kakao-bg: #FEE500;
+    --kakao-text: #191919;
+    --danger: #C2410C;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(31, 41, 34, 0.05);
+
+    --bus-black-bg: #27272A;
+    --bus-black-fg: #FFFFFF;
+    --bus-purple-bg: #7C3AED;
+    --bus-purple-fg: #FFFFFF;
+    --bus-green-bg: #16A34A;
+    --bus-green-fg: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151916;
+      --surface: #1E2420;
+      --surface-sub: #272F2A;
+      --border: #333D36;
+      --text: #F2F5F3;
+      --text-sub: #A3B0A6;
+      --primary: #529B6B;
+      --primary-light: #203326;
+      --kakao-bg: #F5DC00;
+      --kakao-text: #141414;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --bus-black-bg: #3F3F46;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 1px 0 0;
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface-sub);
+    padding: 3px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* Main Mode Tabs */
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mode-tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 10px;
+    border-radius: 13px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .mode-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(45, 90, 61, 0.22);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Bus Timetable View */
+  .bus-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 180px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 15px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .bus-color-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bus-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .bus-pill.active[data-bus="all"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .bus-pill.active[data-bus="black"] { background: var(--bus-black-bg); color: #fff; border-color: var(--bus-black-bg); }
+  .bus-pill.active[data-bus="purple"] { background: var(--bus-purple-bg); color: #fff; border-color: var(--bus-purple-bg); }
+  .bus-pill.active[data-bus="green"] { background: var(--bus-green-bg); color: #fff; border-color: var(--bus-green-bg); }
+
+  .stop-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .stop-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .stop-chip.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+    font-weight: 700;
+  }
+
+  .bus-results {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 780px) {
+    .bus-results {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .trip-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .trip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .trip-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .bus-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 7px;
+  }
+  .bus-badge.black { background: var(--bus-black-bg); color: var(--bus-black-fg); }
+  .bus-badge.purple { background: var(--bus-purple-bg); color: var(--bus-purple-fg); }
+  .bus-badge.green { background: var(--bus-green-bg); color: var(--bus-green-fg); }
+
+  .trip-time {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .trip-stop-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .trip-reply-btn {
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .trip-route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    line-height: 1.5;
+  }
+  .route-node {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .route-node.hit {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Full Timetable Grid */
+  .view-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .full-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .full-table td {
+    border: 1px solid rgba(0,0,0,0.14);
+    padding: 5px 6px;
+    vertical-align: middle;
+    cursor: pointer;
+    min-width: 72px;
+  }
+  .full-table tr.row-green td { background: #C6EB9E; color: #143306; }
+  .full-table tr.row-black td { background: #E5E7EB; color: #18181B; }
+  .full-table tr.row-purple td { background: #DDD6FE; color: #2E1065; }
+  .cell-time { font-weight: 800; font-size: 12px; display: block; }
+  .cell-stop { font-weight: 600; font-size: 12px; display: block; margin-top: 1px; }
+  .cell-bus-tag {
+    font-weight: 800;
+    font-size: 11px;
+    width: 48px;
+    min-width: 48px !important;
+  }
+
+  /* Reply View */
+  .search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .add-btn {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .cat-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  .cat-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cat-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 820px) {
+    .main-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+    .right-pane {
+      position: sticky;
+      top: 16px;
+    }
+  }
+
+  .tpl-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    max-height: 310px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .tpl-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    text-align: left;
+  }
+  .tpl-item.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .tpl-info { min-width: 0; flex: 1; }
+  .tpl-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .tpl-desc {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .star-btn {
+    background: transparent;
+    border: 0;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1;
+    color: var(--text-sub);
+    flex-shrink: 0;
+  }
+  .star-btn.starred { color: #EAB308; }
+
+  .form-card { margin-top: 14px; }
+  .fields-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 520px) {
+    .fields-grid { grid-template-columns: 1fr 1fr; }
+    .field-full { grid-column: 1 / -1; }
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--primary); }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .q-chip {
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .preview-box {
+    background: #BACEE0;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .preview-box { background: #26313A; }
+  }
+  .kakao-bubble {
+    background: var(--kakao-bg);
+    color: var(--kakao-text);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.62;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    outline: none;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .preview-hint {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin: 0 0 10px;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 8px;
+  }
+  .copy-btn {
+    flex: 1;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 14px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .reset-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .modal-title { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-secondary {
+    flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-sub); color: var(--text); font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .btn-primary {
+    flex: 1; padding: 12px; border-radius: 10px; border: 0;
+    background: var(--primary); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .btn-danger {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--danger);
+    background: transparent; color: var(--danger); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #1F2922;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .recent-wrap { margin-top: 14px; }
+  .recent-item {
+    font-size: 13px; color: var(--text-sub); padding: 8px 10px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--border); margin-top: 6px; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 8px;
+  }
+  .recent-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="header">
+    <div class="title-wrap">
+      <div class="logo-badge">🌳</div>
+      <div>
+        <h1>책나무 학부모 답장 · 차량시간표</h1>
+        <p class="subtitle">블랙·퍼플·그린 시간표 조회 후 바로 카톡 답장까지</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="seg-group" aria-label="지점 선택">
+        <button class="seg-btn" data-branch="산동점">산동점</button>
+        <button class="seg-btn" data-branch="인덕점">인덕점</button>
+      </div>
+      <div class="seg-group" aria-label="말투 선택">
+        <button class="seg-btn" data-tone="warm">다정하게</button>
+        <button class="seg-btn" data-tone="clean">간결하게</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" data-mode="bus">🚌 차량 시간표 빠른 조회</button>
+    <button class="mode-tab" data-mode="reply">💬 학부모 답장 도우미</button>
+  </div>
+
+  <!-- MODE 1: BUS TIMETABLE -->
+  <div id="busView">
+    <div class="branch-notice" role="note">
+      <span aria-hidden="true">🚌</span>
+      <span><b>산동점 전용 운행</b> · 인덕점은 차량을 운행하지 않습니다</span>
+    </div>
+    <div class="helper-card">
+      <p class="helper-note">차량 미탑승 또는 시간 변경이 있을 경우, 해당 차량 도우미 선생님께 바로 연락 부탁드립니다. 빠른 확인과 원활한 차량 운행에 도움이 됩니다. 또한 차량 탑승 장소에는 차량 도착 시간에 맞추어 미리 대기할 수 있도록 지도 부탁드립니다.</p>
+      <div class="helper-row">
+        <a class="helper-pill black" href="tel:01022678645"><span>🖤 블랙</span><b>010-2267-8645</b></a>
+        <a class="helper-pill purple" href="tel:01052992348"><span>💜 퍼플</span><b>010-5299-2348</b></a>
+        <a class="helper-pill green" href="tel:01025123482"><span>💚 그린</span><b>010-2512-3482</b></a>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px;">
+      <div style="font-size:12.5px;color:var(--primary);font-weight:700;margin-bottom:8px;">🚐 산동점 차량 시간표 (인덕점은 차량 미운행)</div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;line-height:1.55;">
+        <div style="color:var(--text-sub);margin-bottom:6px;">미탑승·시간 변경 시 해당 차량 도우미 선생님께 바로 연락 부탁드립니다.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <a href="tel:010-2267-8645" style="text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text);font-weight:700;">🖤 블랙 010-2267-8645</a>
+          <a href="tel:010-5299-2348" style="text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text);font-weight:700;">💜 퍼플 010-5299-2348</a>
+          <a href="tel:010-2512-3482" style="text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:4px 8px;color:var(--text);font-weight:700;">💚 그린 010-2512-3482</a>
+        </div>
+      </div>
+      <div class="bus-filters">
+        <input type="search" id="busSearch" class="search-input" placeholder="정류장 또는 시간 검색 (예: 우미3차, 해마루, 3:30)">
+        <div class="bus-color-pills">
+          <button class="bus-pill active" data-bus="all">전체</button>
+          <button class="bus-pill" data-bus="black">⚫ 블랙</button>
+          <button class="bus-pill" data-bus="purple">🟣 퍼플</button>
+          <button class="bus-pill" data-bus="green">🟢 그린</button>
+        </div>
+      </div>
+      <div class="view-toggle-row">
+        <div class="section-label" style="margin:0;">
+          <span>자주 찾는 정류장 (누르면 시간표가 바로 나와요)</span>
+        </div>
+        <div class="seg-group">
+          <button class="seg-btn active" data-busview="cards">카드 보기</button>
+          <button class="seg-btn" data-busview="table">📋 전체 표 보기</button>
+        </div>
+      </div>
+      <div class="stop-chips" id="stopChips"></div>
+      <div id="busCount" style="font-size:12.5px;color:var(--text-sub);font-weight:600;"></div>
+    </div>
+
+    <div class="bus-results" id="busResults"></div>
+    <div id="busTableWrap" class="table-wrap" style="display:none;"></div>
+  </div>
+
+  <!-- MODE 2: PARENT REPLY -->
+  <div id="replyView" style="display:none;">
+    <div class="search-row">
+      <input type="search" id="searchInput" class="search-input" placeholder="상황 검색 (예: 차량, 보강, 현금영수증, 상담)">
+      <button id="openAddModal" class="add-btn">+ 내 문구 추가</button>
+    </div>
+
+    <div class="cat-bar" id="catBar"></div>
+
+    <div class="main-grid">
+      <div class="left-pane">
+        <div class="card">
+          <div class="section-label">
+            <span>상황 선택</span>
+            <span id="tplCount"></span>
+          </div>
+          <div class="tpl-list" id="tplList"></div>
+        </div>
+
+        <div class="card form-card">
+          <div class="section-label">
+            <span>세부 내용 입력 (비워두면 기본 문구로 들어가요)</span>
+            <button id="deleteCustomBtn" class="btn-danger" style="display:none;">삭제</button>
+          </div>
+          <div class="fields-grid" id="fieldsGrid"></div>
+        </div>
+      </div>
+
+      <div class="right-pane">
+        <div class="card">
+          <div class="section-label">
+            <span>카톡 답장 미리보기</span>
+            <span style="font-weight:500;">직접 눌러 글자 수정도 가능</span>
+          </div>
+          <div class="preview-box">
+            <div id="previewBubble" class="kakao-bubble" contenteditable="true" spellcheck="false"></div>
+          </div>
+          <p class="preview-hint">노란 말풍선을 길게 눌러 복사하거나, 아래 버튼으로 한 번에 선택·복사하세요.</p>
+          <div class="action-row">
+            <button id="resetPreviewBtn" class="reset-btn">다시 채우기</button>
+            <button id="copyBtn" class="copy-btn">전체 선택 · 복사하기</button>
+          </div>
+
+          <div class="recent-wrap" id="recentWrap" style="display:none;">
+            <div class="section-label" style="margin-top:8px;">
+              <span>방금 복사한 답장</span>
+            </div>
+            <div id="recentList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Custom Template Modal -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal-card">
+    <h2 class="modal-title">나만의 답장 문구 추가</h2>
+    <div class="fields-grid">
+      <div class="field field-full">
+        <label>제목</label>
+        <input type="text" id="customTitle" placeholder="예: 독서 골든벨 준비물 안내">
+      </div>
+      <div class="field field-full">
+        <label>분류</label>
+        <select id="customCat">
+          <option value="shuttle">🚐 차량·등하원</option>
+          <option value="makeup">📅 결석·보강</option>
+          <option value="class">📖 수업·교재·숙제</option>
+          <option value="fee">💳 수업료·행정</option>
+          <option value="consult">💬 상담·공지</option>
+        </select>
+      </div>
+      <div class="field field-full">
+        <label>본문 내용 ({학생}, {날짜}, {시간}, {지점} 사용 가능)</label>
+        <textarea id="customBody" rows="6" placeholder="안녕하세요, {지점} 책나무입니다.&#10;{학생} 학생 {날짜} {시간} 안내드립니다."></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button id="closeAddModal" class="btn-secondary">취소</button>
+      <button id="saveCustomBtn" class="btn-primary">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">복사되었어요! 카톡에 붙여넣으세요</div>
+
+<script>
+// 2026-08-07 기준 블랙·퍼플·그린 차량 시간표 전체 데이터 (34개 노선)
+const BUS_TRIPS = [
+  { id: 1, bus: "green", stops: [["1:00","해마루초"],["1:04","동부초"],["1:08","원당초"],["방학중","방학중"],["1:00/1:05","해마루/중흥1"],["1:08","현진103동"],["1:11","더힐"],["1:14","우미1차cu"],["1:16","학원"]] },
+  { id: 2, bus: "black", stops: [["1:10","인덕4교시"],["1:15","신당초"],["방학중","방학중"],["1:00","중흥3차"],["1:02","중흥2차"],["1:05","우미3차"],["1:08","쌍용"],["1:11","골클"],["1:13","우미5차"],["1:17","학원"]] },
+  { id: 3, bus: "purple", stops: [["1:30","해마루초"],["1:33","중흥1차"],["1:36","현진103"],["1:38","현진108"],["1:43","학원"]] },
+  { id: 4, bus: "black", stops: [["1:33","학원"],["1:38","중흥3차"],["1:40","중흥2차"],["1:42","인덕5교시"],["1:44","우미3"],["1:50","학원"]] },
+  { id: 5, bus: "green", stops: [["1:35","학원"],["1:45","해마루초"],["1:49","동부초"],["1:54","우미1차"],["1:58","원당초"],["2:00","학원"]] },
+  { id: 6, bus: "purple", stops: [["1:50","학원"],["1:55","쌍용"],["1:57","신당초"],["2:00","우미5차"],["2:04","학원"]] },
+  { id: 7, bus: "black", stops: [["2:00","학원"],["2:03","골클(방학)"],["2:05","중흥3차"],["2:07","중흥2차"],["2:09","인덕초"],["2:11","우미3차"],["2:17","우미5차"],["2:20","학원"]] },
+  { id: 8, bus: "purple", stops: [["2:05","학원"],["2:10","우미1차"],["2:13","호반"],["2:17","쌍용"],["2:18","신당초"],["2:20","학원"]] },
+  { id: 9, bus: "green", stops: [["2:08","학원"],["2:13","중흥1차"],["2:18","해마루초"],["2:22","동부초"],["2:25","더힐"],["2:28","원당초"],["2:32","학원"]] },
+  { id: 10, bus: "purple", stops: [["2:25","학원"],["2:29","골클/우5"],["2:35","신당초"],["2:38","학원"]] },
+  { id: 11, bus: "black", stops: [["2:30","학원"],["2:33","중흥3차"],["2:35","중흥2차"],["2:37","인덕초"],["2:39","우미3차"],["2:45","우미5차"],["2:48","학원"]] },
+  { id: 12, bus: "green", stops: [["2:33","학원"],["2:38","현진정문"],["2:41","해마루초"],["2:45","동부초"],["2:48","양포/더힐"],["2:50","원당초"],["2:55","학원"]] },
+  { id: 13, bus: "purple", stops: [["2:40","학원"],["2:45","중흥1차"],["2:53","쌍용"],["2:58","신당초"],["3:00","학원"]] },
+  { id: 14, bus: "green", stops: [["2:55","학원"],["2:58","다이소(편의점)"],["3:04","우미1차"],["3:07","현진103동"],["3:10","동부초"],["3:12","더힐"],["3:15","원당초"],["3:20","학원"]] },
+  { id: 15, bus: "black", stops: [["3:00","학원"],["3:05","중흥3차"],["3:07","중흥2차"],["3:09","인덕초"],["3:12","우미3차"],["3:16","쌍용"],["3:18","신당초"],["3:21","우미5차"],["3:25","학원"]] },
+  { id: 16, bus: "purple", stops: [["3:05","학원"],["3:15","해마루초"],["3:18","중흥1차"],["3:21","호반"],["3:25","학원"]] },
+  { id: 17, bus: "purple", stops: [["3:30","학원"],["3:40","해마루초"],["3:44","중흥1차"],["3:47","우미1차"],["3:50","호반"],["3:55","학원"]] },
+  { id: 18, bus: "green", stops: [["3:30","학원"],["3:35","현진정문"],["3:40","숲은성"],["3:50","원당초"],["3:55","학원"]] },
+  { id: 19, bus: "black", stops: [["3:30","학원"],["3:35","중흥3차"],["3:38","중흥2차"],["3:40","인덕초"],["3:44","우미3차"],["3:48","쌍용/신당초"],["3:53","우미5차"],["3:57","학원"]] },
+  { id: 20, bus: "black", stops: [["4:00","학원"],["4:05","중흥3차"],["4:07","중흥2차"],["4:09","인덕초(병설)"],["4:13","우미3차"],["4:17","쌍용/신당초"],["4:22","우미5차"],["4:26","학원"]] },
+  { id: 21, bus: "green", stops: [["4:05","학원"],["4:15","보눔"],["4:20","옥계"],["4:25","늘푸른"],["4:35","학원"]] },
+  { id: 22, bus: "purple", stops: [["4:00","학원"],["4:10","해마루초"],["4:15","중흥1차"],["4:18","양포도서관"],["4:20","원당초"],["4:25","학원"]] },
+  { id: 23, bus: "black", stops: [["4:30","학원"],["4:35","중흥3차"],["4:37","중흥2차"],["4:39","인덕초"],["4:43","우미3차"],["4:47","쌍용/신당초"],["4:52","우미5차"],["4:55","학원"]] },
+  { id: 24, bus: "purple", stops: [["4:30","학원"],["4:40","해마루초"],["4:45","중흥1차"],["4:50","현진103동"],["4:55","더힐"],["5:00","학원"]] },
+  { id: 25, bus: "green", stops: [["4:40","학원"],["4:45","우미1차"],["4:48","호반"],["4:52","학원"]] },
+  { id: 26, bus: "green", stops: [["5:00","학원"],["5:10","해마루초"],["5:15","중흥1차"],["5:18","우미1차"],["5:21","호반"],["5:25","학원"]] },
+  { id: 27, bus: "black", stops: [["5:10","학원"],["5:13","우미5차"],["5:18","중흥3차"],["5:20","중흥2차"],["5:22","우미3차"],["5:28","학원"]] },
+  { id: 28, bus: "purple", stops: [["5:10","학원"],["5:13","골클"],["5:17","쌍용"],["5:20","학원"]] },
+  { id: 29, bus: "black", stops: [["5:35","학원"],["5:39","우미5차"],["5:44","중흥3차"],["5:46","중흥2차"],["5:48","우미3차"],["5:55","학원"]] },
+  { id: 30, bus: "purple", stops: [["5:35","학원"],["5:37","골클"],["5:40","쌍용"],["5:45","더힐 스쿨존"],["5:48","우미1차"],["5:50","호반"],["퇴근","퇴근"]] },
+  { id: 31, bus: "green", stops: [["5:35","학원"],["5:40","현진103"],["5:47","해마루초"],["5:53","중흥1차"],["6:02","학원"]] },
+  { id: 32, bus: "black", stops: [["6:10","학원"],["6:13","우미5차"],["6:15","골클"],["6:18","쌍용"],["6:21","중흥3차"],["6:25","중흥2차"],["6:30","우미3차"]] },
+  { id: 33, bus: "green", stops: [["6:10","학원"],["6:15","우미1차"],["6:17","호반 스쿨존"],["6:20","중흥1차"],["6:22","현진정문"],["6:27","해마루/우미스카이"],["6:33","양포도서관/더힐"]] },
+  { id: 34, bus: "black", stops: [["6:40","학원"],["시간미정","산동"],["시간미정","옥계"]] }
+];
+
+const QUICK_STOPS = [
+  { label: "해마루초", keys: ["해마루"] },
+  { label: "인덕초", keys: ["인덕"] },
+  { label: "신당초", keys: ["신당"] },
+  { label: "동부초", keys: ["동부"] },
+  { label: "원당초", keys: ["원당"] },
+  { label: "중흥1차", keys: ["중흥1"] },
+  { label: "중흥2차", keys: ["중흥2"] },
+  { label: "중흥3차", keys: ["중흥3"] },
+  { label: "우미1차", keys: ["우미1"] },
+  { label: "우미3차", keys: ["우미3"] },
+  { label: "우미5차", keys: ["우미5", "우5"] },
+  { label: "쌍용", keys: ["쌍용"] },
+  { label: "골클", keys: ["골클"] },
+  { label: "호반", keys: ["호반"] },
+  { label: "더힐", keys: ["더힐"] },
+  { label: "현진103·정문", keys: ["현진"] },
+  { label: "양포도서관", keys: ["양포"] },
+  { label: "옥계·보눔·산동", keys: ["옥계", "보눔", "늘푸른", "산동"] }
+];
+
+const BUS_NAMES = { black: "블랙 차량", purple: "퍼플 차량", green: "그린 차량" };
+const BUS_HELPERS = {
+  "블랙 차량": "010-2267-8645",
+  "퍼플 차량": "010-5299-2348",
+  "그린 차량": "010-2512-3482"
+};
+
+const CATEGORIES = [
+  { id: "all", label: "전체" },
+  { id: "fav", label: "⭐ 즐겨찾기" },
+  { id: "shuttle", label: "🚐 차량·등하원" },
+  { id: "makeup", label: "📅 결석·보강" },
+  { id: "class", label: "📖 수업·교재" },
+  { id: "fee", label: "💳 수업료·행정" },
+  { id: "consult", label: "💬 상담·공지" }
+];
+
+const BUILTIN_TEMPLATES = [
+  {
+    id: "shuttle_time",
+    cat: "shuttle",
+    title: "차량 탑승 시간·장소 안내",
+    desc: "차량 시간표에서 선택하거나 직접 입력",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 민수" },
+      { key: "bus", label: "차량 색상", placeholder: "예: 블랙 차량", presets: ["블랙 차량", "퍼플 차량", "그린 차량"] },
+      { key: "time", label: "탑승 시간", placeholder: "예: 오후 3시 12분" },
+      { key: "place", label: "탑승 장소", placeholder: "예: 우미3차" }
+    ],
+    warm: (v, b) => {
+      const helper = BUS_HELPERS[v.bus] ? `\n• 도우미 선생님: ${BUS_HELPERS[v.bus]}` : "";
+      return `안녕하세요, 어머님! 책나무 독서논술학원 ${b}입니다 😊\n\n${v.student || "우리 아이"} 학생 차량 안내드립니다.\n• 차량: ${v.bus || "학원 차량"}\n• 시간: ${v.time || "안내드린 시간"}\n• 장소: ${v.place || "정해진 승하차 위치"}${helper}\n\n차량 도착 시간에 맞춰 미리 대기할 수 있도록 지도 부탁드리며, 미탑승 또는 시간 변경 시 해당 차량 도우미 선생님께 바로 연락 부탁드립니다!`;
+    },
+    clean: (v, b) => {
+      const helper = BUS_HELPERS[v.bus] ? `\n- 도우미: ${BUS_HELPERS[v.bus]}` : "";
+      return `안녕하세요, 책나무 ${b}입니다.\n${v.student || "학생"} 차량 시간 안내드립니다.\n\n- 차량: ${v.bus || "학원 차량"}\n- 시간: ${v.time || "안내된 시간"}\n- 장소: ${v.place || "기존 승하차 위치"}${helper}\n\n도착 시간 전 미리 대기 부탁드리며, 미탑승·시간 변경 시 도우미 선생님께 바로 연락 부탁드립니다.`;
+    }
+  },
+  {
+    id: "shuttle_change",
+    cat: "shuttle",
+    title: "차량 시간 변경·지연 양해",
+    desc: "교통 상황이나 노선 조정으로 시간이 바뀔 때",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 서윤" },
+      { key: "time", label: "변경된 시간", placeholder: "예: 오후 4시 15분" },
+      { key: "reason", label: "사유", placeholder: "예: 도로 정체", presets: ["노선 조정", "도로 정체", "학사 일정 변동"] }
+    ],
+    warm: (v, b) => `어머님, 안녕하세요. 책나무 ${b}입니다.\n\n${v.reason ? v.reason + "으로 인해 " : ""}오늘 ${v.student || "학생"} 차량 시간이 조금 변경되어 급히 연락드립니다.\n• 변경 시간: ${v.time || "추후 안내 시간"}\n\n일정에 불편을 드려 죄송하며, 안전하게 모셔다드리겠습니다. 확인되시면 답장 부탁드려요!`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n${v.reason ? v.reason + "으로 인해 " : ""}${v.student || "학생"} 차량 시간이 변경되었습니다.\n\n- 변경 시간: ${v.time || "확인된 시간"}\n\n일정에 참고 부탁드리며, 양해 감사합니다.`
+  },
+  {
+    id: "shuttle_dropoff",
+    cat: "shuttle",
+    title: "하원 차량 출발 안내",
+    desc: "수업 마치고 하원 차량에 태워 보낼 때",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 하원" },
+      { key: "bus", label: "차량 색상", placeholder: "예: 퍼플 차량", presets: ["블랙 차량", "퍼플 차량", "그린 차량"] },
+      { key: "time", label: "하차 예정 시간", placeholder: "예: 5시 18분 도착 예정" },
+      { key: "place", label: "하차 장소", placeholder: "예: 중흥1차" }
+    ],
+    warm: (v, b) => `어머님, 안녕하세요! 책나무 ${b}입니다.\n\n${v.student || "우리 아이"} 오늘 수업 즐겁게 잘 마치고 방금 ${v.bus || "하원 차량"} 탑승했습니다 😊\n• 예정 시간: ${v.time || "곧 도착 예정"}\n• 하차 장소: ${v.place || "기존 하차 위치"}\n\n도착 시간에 맞춰 마중 부탁드립니다!`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n${v.student || "학생"} 수업 마치고 ${v.bus || "하원 차량"} 출발했습니다.\n- 예정: ${v.time || "약 10~15분 뒤 도착"}\n- 장소: ${v.place || "기존 하차 위치"}`
+  },
+  {
+    id: "shuttle_self",
+    cat: "shuttle",
+    title: "자차 등·하원(픽업) 시간 안내",
+    desc: "차량 미탑승 학생 픽업 시간 알려드릴 때",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 지훈" },
+      { key: "time", label: "수업 종료/픽업 시간", placeholder: "예: 오후 5시 30분" },
+      { key: "note", label: "전달 사항", placeholder: "예: 1층 로비에서 기다리고 있을게요" }
+    ],
+    warm: (v, b) => `안녕하세요, 어머님! 책나무 ${b}입니다.\n\n${v.student || "학생"} 오늘 수업은 ${v.time || "정규 종료 시간"}에 마칠 예정입니다.\n${v.note ? v.note + "\n" : ""}픽업 시간에 맞춰 천천히 와 주시면 됩니다. 감사합니다 😊`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n${v.student || "학생"} 수업 종료는 ${v.time || "정규 시간"}입니다.\n${v.note ? v.note : "시간에 맞춰 픽업 부탁드립니다."}`
+  },
+  {
+    id: "makeup_suggest",
+    cat: "makeup",
+    title: "결석 확인 및 보강 일정 제안",
+    desc: "결석 연락 받았을 때 보강 후보 시간 줄 때",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 예린" },
+      { key: "date", label: "결석 날짜", placeholder: "예: 오늘(금)" },
+      { key: "opt1", label: "보강 후보 1", placeholder: "예: 다음 주 화요일 오후 4시" },
+      { key: "opt2", label: "보강 후보 2", placeholder: "예: 다음 주 토요일 오전 11시" }
+    ],
+    warm: (v, b) => `어머님, 안녕하세요. 책나무 ${b}입니다.\n\n${v.student || "학생"} ${v.date || "오늘"} 결석 확인했습니다. 푹 쉬고 컨디션 잘 회복하길 바랄게요!\n\n빠진 진도는 아래 시간 중 편하신 날로 보강 진행해 드리려 합니다.\n1️⃣ ${v.opt1 || "평일 가능한 시간"}\n2️⃣ ${v.opt2 || "주말 가능한 시간"}\n\n확인 후 편하신 시간 알려주시면 바로 잡아두겠습니다 😊`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n${v.student || "학생"} ${v.date || "금일"} 결석 확인했습니다.\n\n보강 가능 일정 안내드립니다.\n1) ${v.opt1 || "추후 조율"}\n2) ${v.opt2 || "추후 조율"}\n\n가능하신 시간 회신 부탁드립니다.`
+  },
+  {
+    id: "makeup_confirm",
+    cat: "makeup",
+    title: "보강 일정 확정 안내",
+    desc: "어머님과 보강 날짜·시간 확정 지을 때",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 도윤" },
+      { key: "date", label: "보강 날짜·시간", placeholder: "예: 12월 9일(화) 오후 4시 30분" },
+      { key: "book", label: "준비물/도서", placeholder: "예: 필기도구, 읽던 책" }
+    ],
+    warm: (v, b) => `어머님, 확인 감사합니다! 😊\n\n${v.student || "학생"} 보강 일정 아래와 같이 확정해 두었습니다.\n• 보강 일시: ${v.date || "약속된 일시"}\n• 준비물: ${v.book || "필기도구 및 교재"}\n\n그날 꼼꼼하게 잘 챙겨서 수업하겠습니다!`,
+    clean: (v, b) => `책나무 ${b}입니다. ${v.student || "학생"} 보강 일정 확정되었습니다.\n- 일시: ${v.date || "확정 일시"}\n- 준비물: ${v.book || "필기도구, 교재"}`
+  },
+  {
+    id: "absence_notice",
+    cat: "makeup",
+    title: "무단/미연락 결석 확인 연락",
+    desc: "수업 시간 됐는데 아이가 안 와서 확인할 때",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 수아" },
+      { key: "time", label: "수업 시작 시간", placeholder: "예: 오후 4시" }
+    ],
+    warm: (v, b) => `어머님, 안녕하세요. 책나무 ${b}입니다.\n\n${v.student || "학생"}이 ${v.time || "수업"} 시간이 지났는데 아직 등원하지 않아 혹시 이동 중인지, 오늘 결석인지 확인차 연락드렸습니다.\n확인되시는 대로 편히 답장 부탁드립니다!`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n${v.student || "학생"} ${v.time || "수업"} 시간 기준 미등원 상태라 확인 연락드립니다. 등원 여부 회신 부탁드립니다.`
+  },
+  {
+    id: "class_book",
+    cat: "class",
+    title: "이번 주 도서·준비물 안내",
+    desc: "읽어야 할 책이나 수업 준비물 알려드릴 때",
+    fields: [
+      { key: "student", label: "대상/반 이름", placeholder: "예: 초등 5학년 반 / 민지" },
+      { key: "book", label: "도서명", placeholder: "예: 《율의 시선》" },
+      { key: "note", label: "안내 사항", placeholder: "예: 수업 전까지 끝까지 읽고 오기" }
+    ],
+    warm: (v, b) => `안녕하세요, 어머님! 책나무 ${b}입니다 📖\n\n${v.student || "이번 주"} 수업 도서 안내드립니다.\n• 선정 도서: ${v.book || "안내된 도서"}\n• 참고 사항: ${v.note || "미리 한 번 읽고 등원하면 수업에 훨씬 도움이 됩니다."}\n\n아이와 즐겁게 책 이야기 나누며 기다리겠습니다!`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n${v.student || "수업"} 도서 및 준비물 안내드립니다.\n- 도서: ${v.book || "해당 도서"}\n- 안내: ${v.note || "수업 전 독서 완료"}`
+  },
+  {
+    id: "class_homework",
+    cat: "class",
+    title: "과제·글쓰기 마무리 안내",
+    desc: "아이가 숙제를 못 해 왔거나 마저 해야 할 때",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 시우" },
+      { key: "task", label: "과제 내용", placeholder: "예: 독서록 1편, 어휘 10개" },
+      { key: "due", label: "제출 기한", placeholder: "예: 다음 수업 시간까지" }
+    ],
+    warm: (v, b) => `어머님, 안녕하세요. 책나무 ${b}입니다.\n\n오늘 ${v.student || "학생"}이 수업 시간에 집중해서 잘 참여했는데, ${v.task || "과제"} 부분이 조금 남아 가정에서 마저 해 오기로 약속했습니다.\n${v.due || "다음 수업 전"}까지 가볍게 마무리해서 올 수 있도록 격려 한 말씀 부탁드립니다 😊`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n${v.student || "학생"} 금일 미완료 과제(${v.task || "워크시트"}) 안내드립니다.\n${v.due || "다음 수업"}까지 마무리해 올 수 있도록 확인 부탁드립니다.`
+  },
+  {
+    id: "fee_gumicard",
+    cat: "fee",
+    title: "구미사랑카드 현금영수증 문의 답변",
+    desc: "구미사랑카드 결제 시 아빠 번호 현금영수증 물어보실 때",
+    fields: [],
+    warm: (v, b) => `어머님, 안녕하세요. 책나무 ${b}입니다 😊\n\n문의 주신 구미사랑카드(카드형) 현금영수증 관련 안내드립니다.\n\n구미사랑카드(카드형)는 결제하실 때 이미 카드 매출로 국세청에 자동 전송되어, 앱에서 소득공제 신청을 해두시면 연말정산에 자동으로 반영됩니다. (지류형 상품권만 별도 현금영수증 발급 대상이에요!)\n\n그래서 학원에서 현금영수증을 추가로 발행하면 이중 매출로 잡혀 규정상 발급이 어렵고, 공제도 결제하신 카드 명의자 기준으로만 적용됩니다.\n혹시 아빠 명의로 공제를 받으셔야 한다면 다음 결제 시 아빠 명의 카드로 결제해 주시면 됩니다. 참고 부탁드립니다!`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n구미사랑카드(카드형)는 결제 시 카드 매출로 국세청에 자동 전송되므로, 학원에서 현금영수증을 중복 발행할 수 없습니다.\n\n- 앱에서 소득공제 신청 시 자동 반영\n- 카드 명의자 기준으로만 공제 적용(타인 번호 발급 불가)\n\n아빠 명의 공제가 필요하실 경우 아빠 명의 카드로 결제 부탁드립니다.`
+  },
+  {
+    id: "fee_notice",
+    cat: "fee",
+    title: "수업료 납부 안내",
+    desc: "월 수업료·교재비 납부 안내할 때",
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 채원" },
+      { key: "month", label: "해당 월/항목", placeholder: "예: 12월 수업료" },
+      { key: "amount", label: "금액", placeholder: "예: 000,000원" },
+      { key: "due", label: "납부 기한", placeholder: "예: 12월 10일(수)까지" }
+    ],
+    warm: (v, b) => `안녕하세요, 어머님! 책나무 ${b}입니다.\n\n${v.student || "학생"} ${v.month || "이번 달 수업료"} 안내드립니다.\n• 금액: ${v.amount || "안내된 금액"}\n• 납부 기한: ${v.due || "이달 말일까지"}\n\n방문 결제(카드/구미사랑카드) 또는 계좌이체 모두 가능합니다. 늘 믿고 맡겨 주셔서 감사합니다 😊`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n${v.student || "학생"} ${v.month || "수업료"} 안내드립니다.\n- 금액: ${v.amount || "규정 수업료"}\n- 기한: ${v.due || "안내 기한 내"}\n방문 카드 결제 및 이체 가능합니다.`
+  },
+  {
+    id: "consult_new",
+    cat: "consult",
+    title: "신규 상담·레벨테스트 예약 확정",
+    desc: "새 학부모님과 방문 상담 시간 잡을 때",
+    fields: [
+      { key: "student", label: "학생 이름·학년", placeholder: "예: 김민준 (초4)" },
+      { key: "date", label: "방문 일시", placeholder: "예: 12월 6일(토) 오후 2시" },
+      { key: "note", label: "준비/안내", placeholder: "예: 편한 마음으로 5분 전 도착 부탁드려요" }
+    ],
+    warm: (v, b) => `안녕하세요, 어머님! 책나무 독서논술학원 ${b}입니다 🌳\n\n${v.student || "우리 아이"} 입학 상담 및 진단 일정 아래와 같이 예약해 두었습니다.\n• 일시: ${v.date || "예약된 일시"}\n• 장소: 책나무 ${b}\n• 안내: ${v.note || "별도 준비물 없이 편하게 오시면 됩니다 (약 30~40분 소요)"}\n\n만나 뵙고 아이에게 꼭 맞는 독서·논술 방향 함께 이야기 나누겠습니다!`,
+    clean: (v, b) => `책나무 ${b}입니다. 신규 상담 예약 확정 안내드립니다.\n- 대상: ${v.student || "학생"}\n- 일시: ${v.date || "예약 일시"}\n- 안내: ${v.note || "별도 준비물 없음, 약 30~40분 소요"}`
+  },
+  {
+    id: "consult_holiday",
+    cat: "consult",
+    title: "휴원·특강 일정 공지",
+    desc: "공휴일 휴원이나 방학 특강 안내할 때",
+    fields: [
+      { key: "title", label: "일정 제목", placeholder: "예: 겨울방학 특강 / 성탄절 휴원" },
+      { key: "date", label: "기간/날짜", placeholder: "예: 12월 25일(목)" },
+      { key: "note", label: "세부 안내", placeholder: "예: 정상 수업은 다음 날부터 진행됩니다" }
+    ],
+    warm: (v, b) => `안녕하세요, 어머님! 책나무 ${b}입니다 😊\n\n[${v.title || "학원 일정"}] 관련 안내드립니다.\n• 일시: ${v.date || "안내된 날짜"}\n• 내용: ${v.note || "일정 착오 없으시길 바랍니다."}\n\n궁금하신 점은 언제든 편하게 톡 남겨주세요. 감사합니다!`,
+    clean: (v, b) => `안녕하세요, 책나무 ${b}입니다.\n[${v.title || "일정 안내"}]\n- 일시: ${v.date || "해당 일시"}\n- 내용: ${v.note || "참고 부탁드립니다."}`
+  }
+];
+
+const LS = {
+  get(k, def) {
+    try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch { return def; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+  },
+  del(k) {
+    try { localStorage.removeItem(k); } catch {}
+  }
+};
+
+let state = {
+  mode: "bus",
+  busViewMode: "cards",
+  branch: LS.get("pref_branch", "산동점"),
+  tone: LS.get("pref_tone", "warm"),
+  busColor: "all",
+  busStopFilter: null,
+  busSearch: "",
+  cat: "all",
+  search: "",
+  selectedId: "shuttle_time",
+  values: {},
+  favs: LS.get("pref_favs", ["shuttle_time", "makeup_suggest", "fee_gumicard"]),
+  customIds: LS.get("custom_ids", []),
+  recent: LS.get("recent_copies", [])
+};
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+function renderMode() {
+  document.querySelectorAll(".mode-tab").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+  document.getElementById("busView").style.display = state.mode === "bus" ? "block" : "none";
+  document.getElementById("replyView").style.display = state.mode === "reply" ? "block" : "none";
+}
+
+function renderTopControls() {
+  document.querySelectorAll("[data-branch]").forEach(b => b.classList.toggle("active", b.dataset.branch === state.branch));
+  document.querySelectorAll("[data-tone]").forEach(b => b.classList.toggle("active", b.dataset.tone === state.tone));
+}
+
+// --- BUS LOGIC ---
+function timeToMinutes(t) {
+  const m = String(t).match(/(\d+):(\d+)/);
+  if (!m) return 9999;
+  let h = parseInt(m[1], 10);
+  const min = parseInt(m[2], 10);
+  if (h < 12) h += 12; // afternoon 1:00 ~ 6:40
+  return h * 60 + min;
+}
+
+function renderBusView() {
+  const chipsEl = document.getElementById("stopChips");
+  chipsEl.innerHTML = "";
+  const allChip = document.createElement("button");
+  allChip.className = "stop-chip" + (!state.busStopFilter ? " active" : "");
+  allChip.textContent = "전체 노선";
+  allChip.onclick = () => { state.busStopFilter = null; renderBusView(); };
+  chipsEl.appendChild(allChip);
+
+  QUICK_STOPS.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "stop-chip" + (state.busStopFilter && state.busStopFilter.label === s.label ? " active" : "");
+    b.textContent = s.label;
+    b.onclick = () => {
+      state.busStopFilter = (state.busStopFilter && state.busStopFilter.label === s.label) ? null : s;
+      renderBusView();
+    };
+    chipsEl.appendChild(b);
+  });
+
+  document.querySelectorAll("[data-bus]").forEach(b => b.classList.toggle("active", b.dataset.bus === state.busColor));
+  document.querySelectorAll("[data-busview]").forEach(b => b.classList.toggle("active", b.dataset.busview === state.busViewMode));
+
+  const resEl = document.getElementById("busResults");
+  const tableWrap = document.getElementById("busTableWrap");
+
+  if (state.busViewMode === "table") {
+    resEl.style.display = "none";
+    tableWrap.style.display = "block";
+    renderFullBusTable();
+    return;
+  }
+  resEl.style.display = "grid";
+  tableWrap.style.display = "none";
+
+  const q = state.busSearch.trim().toLowerCase();
+  const matched = [];
+
+  BUS_TRIPS.forEach(trip => {
+    if (state.busColor !== "all" && trip.bus !== state.busColor) return;
+
+    const hits = [];
+    trip.stops.forEach(([tm, nm], idx) => {
+      const nmLow = nm.toLowerCase();
+      const tmLow = tm.toLowerCase();
+      let ok = true;
+      if (state.busStopFilter) {
+        ok = state.busStopFilter.keys.some(k => nmLow.includes(k.toLowerCase()));
+      }
+      if (ok && q) {
+        ok = nmLow.includes(q) || tmLow.includes(q);
+      }
+      if (ok && (state.busStopFilter || q)) {
+        hits.push({ idx, tm, nm });
+      }
+    });
+
+    if (!state.busStopFilter && !q) {
+      matched.push({ trip, hitIdx: 0, hitTime: trip.stops[0][0], hitName: trip.stops[0][1] });
+    } else if (hits.length) {
+      hits.forEach(h => {
+        matched.push({ trip, hitIdx: h.idx, hitTime: h.tm, hitName: h.nm });
+      });
+    }
+  });
+
+  matched.sort((a, b) => timeToMinutes(a.hitTime) - timeToMinutes(b.hitTime));
+
+  document.getElementById("busCount").textContent = `${matched.length}건`;
+  resEl.innerHTML = "";
+
+  if (!matched.length) {
+    resEl.innerHTML = `<div class="card" style="text-align:center;color:var(--text-sub);grid-column:1/-1;">해당 조건의 차량 시간이 없어요. 다른 정류장이나 '전체'를 눌러 보세요.</div>`;
+    return;
+  }
+
+  matched.forEach(({ trip, hitIdx, hitTime, hitName }) => {
+    const card = document.createElement("div");
+    card.className = "trip-card";
+
+    const routeHtml = trip.stops.map(([tm, nm], idx) => {
+      const isHit = (state.busStopFilter || q) && idx === hitIdx;
+      return `<span class="route-node ${isHit ? "hit" : ""}">${escapeHtml(tm)} ${escapeHtml(nm)}</span>`;
+    }).join(" → ");
+
+    const showStop = (state.busStopFilter || q) ? hitName : `${trip.stops[0][1]} 출발`;
+    const showTime = (state.busStopFilter || q) ? hitTime : trip.stops[0][0];
+
+    card.innerHTML = `
+      <div class="trip-top">
+        <div class="trip-left">
+          <span class="bus-badge ${trip.bus}">${BUS_NAMES[trip.bus]}</span>
+          <span class="trip-time">${escapeHtml(showTime)}</span>
+          <span class="trip-stop-name">${escapeHtml(showStop)}</span>
+        </div>
+        <button class="trip-reply-btn">답장 만들기</button>
+      </div>
+      <div class="trip-route">${routeHtml}</div>
+    `;
+
+    card.querySelector(".trip-reply-btn").onclick = () => {
+      const formattedTime = showTime.includes(":") ? `오후 ${showTime.replace(":", "시 ")}분` : showTime;
+      state.mode = "reply";
+      state.cat = "all";
+      state.selectedId = "shuttle_time";
+      state.values = {
+        student: "",
+        bus: BUS_NAMES[trip.bus],
+        time: formattedTime,
+        place: showStop
+      };
+      renderMode();
+      renderCategories();
+      renderTemplates();
+      renderForm();
+      renderPreview();
+      showToast("차량 정보를 답장에 채웠어요! 이름만 넣으세요");
+    };
+
+    resEl.appendChild(card);
+  });
+}
+
+function renderFullBusTable() {
+  const wrap = document.getElementById("busTableWrap");
+  const q = state.busSearch.trim().toLowerCase();
+  const rows = BUS_TRIPS.filter(t => state.busColor === "all" || t.bus === state.busColor);
+  document.getElementById("busCount").textContent = `전체 노선 ${rows.length}줄 (칸을 누르면 바로 답장 작성)`;
+
+  const maxCols = Math.max(...rows.map(r => r.stops.length));
+  let html = `<table class="full-table"><tbody>`;
+  rows.forEach(trip => {
+    const busShort = trip.bus === "black" ? "블랙" : (trip.bus === "purple" ? "퍼플" : "그린");
+    html += `<tr class="row-${trip.bus}"><td class="cell-bus-tag">${busShort}</td>`;
+    for (let i = 0; i < maxCols; i++) {
+      if (i < trip.stops.length) {
+        const [tm, nm] = trip.stops[i];
+        const isHit = (state.busStopFilter && state.busStopFilter.keys.some(k => nm.toLowerCase().includes(k.toLowerCase()))) ||
+                      (q && (nm.toLowerCase().includes(q) || tm.toLowerCase().includes(q)));
+        html += `<td data-trip="${trip.id}" data-idx="${i}" style="${isHit ? "outline:2px solid #1F2922;font-weight:800;" : ""}">
+          <span class="cell-time">${escapeHtml(tm)}</span>
+          <span class="cell-stop">${escapeHtml(nm)}</span>
+        </td>`;
+      } else {
+        html += `<td></td>`;
+      }
+    }
+    html += `</tr>`;
+  });
+  html += `</tbody></table>`;
+  wrap.innerHTML = html;
+
+  wrap.querySelectorAll("td[data-trip]").forEach(td => {
+    td.onclick = () => {
+      const trip = BUS_TRIPS.find(t => t.id === Number(td.dataset.trip));
+      const [tm, nm] = trip.stops[Number(td.dataset.idx)];
+      const formattedTime = tm.includes(":") ? `오후 ${tm.replace(":", "시 ")}분` : tm;
+      state.mode = "reply";
+      state.cat = "all";
+      state.selectedId = "shuttle_time";
+      state.values = { student: "", bus: BUS_NAMES[trip.bus], time: formattedTime, place: nm };
+      renderMode(); renderCategories(); renderTemplates(); renderForm(); renderPreview();
+      showToast("선택한 시간으로 답장을 채웠어요!");
+    };
+  });
+}
+
+// --- REPLY LOGIC ---
+function getCustomTemplates() {
+  return state.customIds.map(id => LS.get("custom_tpl_" + id, null)).filter(Boolean);
+}
+function getAllTemplates() {
+  return [...getCustomTemplates(), ...BUILTIN_TEMPLATES];
+}
+function getSelectedTemplate() {
+  const all = getAllTemplates();
+  return all.find(t => t.id === state.selectedId) || all[0];
+}
+
+function renderCategories() {
+  const bar = document.getElementById("catBar");
+  bar.innerHTML = "";
+  CATEGORIES.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "cat-chip" + (state.cat === c.id ? " active" : "");
+    btn.textContent = c.label;
+    btn.onclick = () => { state.cat = c.id; renderCategories(); renderTemplates(); };
+    bar.appendChild(btn);
+  });
+}
+
+function renderTemplates() {
+  const list = document.getElementById("tplList");
+  const q = state.search.trim().toLowerCase();
+  const filtered = getAllTemplates().filter(t => {
+    if (state.cat === "fav" && !state.favs.includes(t.id)) return false;
+    if (state.cat !== "all" && state.cat !== "fav" && t.cat !== state.cat) return false;
+    if (q && !t.title.toLowerCase().includes(q) && !(t.desc || "").toLowerCase().includes(q)) return false;
+    return true;
+  });
+  filtered.sort((a, b) => (state.favs.includes(b.id) ? 1 : 0) - (state.favs.includes(a.id) ? 1 : 0));
+
+  document.getElementById("tplCount").textContent = `${filtered.length}개`;
+  list.innerHTML = "";
+
+  if (!filtered.length) {
+    list.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-sub);font-size:14px;">검색 결과가 없어요</div>`;
+    return;
+  }
+
+  filtered.forEach(t => {
+    const row = document.createElement("div");
+    row.className = "tpl-item" + (t.id === state.selectedId ? " active" : "");
+    row.onclick = () => {
+      state.selectedId = t.id;
+      state.values = {};
+      renderTemplates();
+      renderForm();
+      renderPreview();
+    };
+    const info = document.createElement("div");
+    info.className = "tpl-info";
+    info.innerHTML = `<div class="tpl-title">${t.custom ? "📌 " : ""}${escapeHtml(t.title)}</div><div class="tpl-desc">${escapeHtml(t.desc || "사용자 추가 문구")}</div>`;
+
+    const star = document.createElement("button");
+    star.className = "star-btn" + (state.favs.includes(t.id) ? " starred" : "");
+    star.textContent = state.favs.includes(t.id) ? "★" : "☆";
+    star.onclick = (e) => {
+      e.stopPropagation();
+      state.favs = state.favs.includes(t.id) ? state.favs.filter(x => x !== t.id) : [...state.favs, t.id];
+      LS.set("pref_favs", state.favs);
+      renderTemplates();
+    };
+    row.appendChild(info);
+    row.appendChild(star);
+    list.appendChild(row);
+  });
+}
+
+function renderForm() {
+  const tpl = getSelectedTemplate();
+  const grid = document.getElementById("fieldsGrid");
+  const delBtn = document.getElementById("deleteCustomBtn");
+  delBtn.style.display = tpl.custom ? "inline-block" : "none";
+  delBtn.onclick = () => {
+    state.customIds = state.customIds.filter(id => id !== tpl.id);
+    LS.set("custom_ids", state.customIds);
+    LS.del("custom_tpl_" + tpl.id);
+    state.selectedId = BUILTIN_TEMPLATES[0].id;
+    renderTemplates();
+    renderForm();
+    renderPreview();
+    showToast("문구를 삭제했어요");
+  };
+
+  grid.innerHTML = "";
+  const fields = tpl.fields || [];
+  if (!fields.length) {
+    grid.innerHTML = `<div class="field-full" style="font-size:14px;color:var(--text-sub);">입력할 항목 없이 바로 복사할 수 있는 문구입니다.</div>`;
+    return;
+  }
+
+  fields.forEach(f => {
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    const lbl = document.createElement("label");
+    lbl.textContent = f.label;
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = f.placeholder || "";
+    inp.value = state.values[f.key] || "";
+    inp.oninput = () => {
+      state.values[f.key] = inp.value;
+      renderPreview();
+    };
+    wrap.appendChild(lbl);
+    wrap.appendChild(inp);
+
+    if (f.presets && f.presets.length) {
+      const chips = document.createElement("div");
+      chips.className = "quick-chips";
+      f.presets.forEach(p => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "q-chip";
+        b.textContent = p;
+        b.onclick = () => { inp.value = p; state.values[f.key] = p; renderPreview(); };
+        chips.appendChild(b);
+      });
+      wrap.appendChild(chips);
+    }
+    grid.appendChild(wrap);
+  });
+}
+
+function renderPreview() {
+  const tpl = getSelectedTemplate();
+  const bubble = document.getElementById("previewBubble");
+  let text = "";
+  if (tpl.custom) {
+    text = tpl.body
+      .replace(/\{학생\}/g, state.values.student || "학생")
+      .replace(/\{날짜\}/g, state.values.date || "해당 날짜")
+      .replace(/\{시간\}/g, state.values.time || "해당 시간")
+      .replace(/\{지점\}/g, state.branch);
+  } else {
+    text = (state.tone === "warm" ? tpl.warm : tpl.clean)(state.values, state.branch);
+  }
+  bubble.textContent = text;
+}
+
+function renderRecent() {
+  const wrap = document.getElementById("recentWrap");
+  const list = document.getElementById("recentList");
+  if (!state.recent.length) { wrap.style.display = "none"; return; }
+  wrap.style.display = "block";
+  list.innerHTML = "";
+  state.recent.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "recent-item";
+    row.innerHTML = `<span class="recent-text">${escapeHtml(item.replace(/\n/g, " "))}</span><span style="color:var(--primary);font-weight:700;flex-shrink:0;">복사</span>`;
+    row.onclick = () => copyText(item);
+    list.appendChild(row);
+  });
+}
+
+function selectBubbleText() {
+  const bubble = document.getElementById("previewBubble");
+  const range = document.createRange();
+  range.selectNodeContents(bubble);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+function copyText(text) {
+  selectBubbleText();
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch {}
+  if (!copied) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { copied = document.execCommand("copy"); } catch {}
+    document.body.removeChild(ta);
+    selectBubbleText();
+  }
+  onCopied(text, copied);
+}
+function onCopied(text, copied) {
+  showToast(copied ? "복사되었어요! 카톡에 붙여넣으세요" : "전체 선택되었어요! '복사'를 누르세요");
+  state.recent = [text, ...state.recent.filter(x => x !== text)].slice(0, 3);
+  LS.set("recent_copies", state.recent);
+  renderRecent();
+}
+
+// Events
+document.querySelectorAll(".mode-tab").forEach(btn => {
+  btn.onclick = () => { state.mode = btn.dataset.mode; renderMode(); };
+});
+document.querySelectorAll("[data-branch]").forEach(btn => {
+  btn.onclick = () => { state.branch = btn.dataset.branch; LS.set("pref_branch", state.branch); renderTopControls(); renderPreview(); };
+});
+document.querySelectorAll("[data-tone]").forEach(btn => {
+  btn.onclick = () => { state.tone = btn.dataset.tone; LS.set("pref_tone", state.tone); renderTopControls(); renderPreview(); };
+});
+document.querySelectorAll("[data-bus]").forEach(btn => {
+  btn.onclick = () => { state.busColor = btn.dataset.bus; renderBusView(); };
+});
+document.querySelectorAll("[data-busview]").forEach(btn => {
+  btn.onclick = () => { state.busViewMode = btn.dataset.busview; renderBusView(); };
+});
+document.getElementById("busSearch").oninput = (e) => { state.busSearch = e.target.value; renderBusView(); };
+document.getElementById("searchInput").oninput = (e) => { state.search = e.target.value; renderTemplates(); };
+document.getElementById("copyBtn").onclick = () => {
+  const text = document.getElementById("previewBubble").innerText.trim();
+  if (text) copyText(text);
+};
+document.getElementById("resetPreviewBtn").onclick = () => {
+  state.values = {}; renderForm(); renderPreview(); showToast("입력칸을 비웠어요");
+};
+
+const modal = document.getElementById("addModal");
+document.getElementById("openAddModal").onclick = () => modal.classList.add("open");
+document.getElementById("closeAddModal").onclick = () => modal.classList.remove("open");
+modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+document.getElementById("saveCustomBtn").onclick = () => {
+  const title = document.getElementById("customTitle").value.trim();
+  const cat = document.getElementById("customCat").value;
+  const body = document.getElementById("customBody").value.trim();
+  if (!title || !body) { showToast("제목과 내용을 모두 입력해주세요"); return; }
+  const id = "custom_" + Date.now();
+  const item = {
+    id, cat, title, desc: "직접 추가한 답장 문구", custom: true, body,
+    fields: [
+      { key: "student", label: "학생 이름", placeholder: "예: 민수" },
+      { key: "date", label: "날짜", placeholder: "예: 12월 5일" },
+      { key: "time", label: "시간", placeholder: "예: 오후 4시" }
+    ]
+  };
+  state.customIds = [id, ...state.customIds];
+  LS.set("custom_ids", state.customIds);
+  LS.set("custom_tpl_" + id, item);
+  document.getElementById("customTitle").value = "";
+  document.getElementById("customBody").value = "";
+  modal.classList.remove("open");
+  state.selectedId = id; state.cat = "all"; state.values = {};
+  renderCategories(); renderTemplates(); renderForm(); renderPreview();
+  showToast("새 문구가 저장되었어요!");
+};
+
+// Init
+renderMode();
+renderTopControls();
+renderBusView();
+renderCategories();
+renderTemplates();
+renderForm();
+renderPreview();
+renderRecent();
+</script>
+</body>
+</html>

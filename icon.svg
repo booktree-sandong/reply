@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="책나무 답장">
+  <rect width="512" height="512" rx="113" fill="#2D5A3D"/>
+  <rect x="102" y="113" width="308" height="225" rx="52" fill="#ffffff"/>
+  <polygon points="174,328 174,410 256,328" fill="#ffffff"/>
+  <circle cx="174" cy="226" r="18" fill="#2D5A3D"/><circle cx="256" cy="226" r="18" fill="#2D5A3D"/><circle cx="338" cy="226" r="18" fill="#2D5A3D"/>
+</svg>
