@@ -17,66 +17,22 @@ META = '''<meta name="theme-color" content="#FAF8F4" media="(prefers-color-schem
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<style>
-  .branch-notice {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--primary-light); border: 1px solid var(--primary);
-    border-radius: 12px; padding: 11px 13px; margin-bottom: 10px;
-    font-size: 14px; line-height: 1.45; color: var(--primary); font-weight: 600;
-  }
-  .branch-notice b { font-weight: 800; }
-  .helper-card {
-    border: 1px solid var(--border); background: var(--surface);
-    border-radius: 14px; padding: 13px; margin-bottom: 12px;
-  }
-  .helper-note {
-    margin: 0 0 10px; font-size: 13px; line-height: 1.6;
-    color: var(--text-sub); word-break: keep-all;
-  }
-  .helper-row { display: flex; flex-wrap: wrap; gap: 7px; }
-  .helper-pill {
-    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-    border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px;
-    background: var(--bg); color: var(--text); font-size: 13px; font-weight: 700;
-  }
-  .helper-pill b { font-weight: 800; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-  .helper-pill.black { border-left: 4px solid #27272A; }
-  .helper-pill.purple { border-left: 4px solid #7C3AED; }
-  .helper-pill.green { border-left: 4px solid #16A34A; }
-</style>
 '''
 
 anchor = '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">'
 assert anchor in src
 html = src.replace(anchor, anchor + "\n" + META, 1)
-
-notice = '''  <div id="busView">
-    <div class="branch-notice" role="note">
-      <span aria-hidden="true">🚌</span>
-      <span><b>산동점 전용 운행</b> · 인덕점은 차량을 운행하지 않습니다</span>
-    </div>
-    <div class="helper-card">
-      <p class="helper-note">차량 미탑승 또는 시간 변경이 있을 경우, 해당 차량 도우미 선생님께 바로 연락 부탁드립니다. 빠른 확인과 원활한 차량 운행에 도움이 됩니다. 또한 차량 탑승 장소에는 차량 도착 시간에 맞추어 미리 대기할 수 있도록 지도 부탁드립니다.</p>
-      <div class="helper-row">
-        <a class="helper-pill black" href="tel:01022678645"><span>🖤 블랙</span><b>010-2267-8645</b></a>
-        <a class="helper-pill purple" href="tel:01052992348"><span>💜 퍼플</span><b>010-5299-2348</b></a>
-        <a class="helper-pill green" href="tel:01025123482"><span>💚 그린</span><b>010-2512-3482</b></a>
-      </div>
-    </div>'''
-assert '  <div id="busView">' in html
-html = html.replace('  <div id="busView">', notice, 1)
 (ROOT / "index.html").write_text(html, encoding="utf-8")
 
 
-def icon(size, glyph="bubble"):
+def icon(size):
     S = size * 4
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, S - 1, S - 1], radius=int(S * 0.22), fill=(45, 90, 61, 255))
-    # speech bubble
     d.rounded_rectangle([S * 0.20, S * 0.22, S * 0.80, S * 0.66], radius=int(S * 0.10), fill=(255, 255, 255, 255))
     d.polygon([(S * 0.34, S * 0.64), (S * 0.34, S * 0.80), (S * 0.50, S * 0.64)], fill=(255, 255, 255, 255))
-    for i, cx in enumerate((0.34, 0.50, 0.66)):
+    for cx in (0.34, 0.50, 0.66):
         d.ellipse([S * cx - S * 0.035, S * 0.405, S * cx + S * 0.035, S * 0.475], fill=(45, 90, 61, 255))
     return img.resize((size, size), Image.LANCZOS)
 
